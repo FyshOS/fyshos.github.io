@@ -7,7 +7,9 @@ disableKinds = ['taxonomy', 'term']
   description = "The Linux OS with a Fyne desktop environment"
   github = "https://github.com/FyshOS"
   fynedesk = "https://github.com/fyshos/fynedesk/"
-  isoDownload = "https://github.com/fyshos/fyshos/releases/tag/testing"
+  isoDownload = "https://github.com/fyshos/fyshos/releases/latest"
+  isoReleases = "https://github.com/fyshos/fyshos/releases"
+  isoTesting = "https://github.com/fyshos/fyshos/releases/tag/testing"
 
 [menu]
   [[menu.main]]

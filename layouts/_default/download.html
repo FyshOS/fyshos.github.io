@@ -1,8 +1,8 @@
 {{ define "main" }}
-{{/* The "testing" release is rolling: new ISOs are added to it without a new tag,
-     so pick the newest asset per architecture rather than listing a fixed set. */}}
+{{/* "latest" is the newest full release: GitHub leaves out pre-releases, which
+     is what keeps the rolling "testing" builds off this listing. */}}
 {{ $release := dict "assets" slice }}
-{{ with try (resources.GetRemote "https://api.github.com/repos/FyshOS/fyshos/releases/tags/testing") }}
+{{ with try (resources.GetRemote "https://api.github.com/repos/FyshOS/fyshos/releases/latest") }}
   {{ with .Err }}
     {{ warnf "Could not fetch FyshOS releases, falling back to the GitHub link: %s" . }}
   {{ else with .Value }}
@@ -19,7 +19,7 @@
 <section class="page-hero">
   <div class="container">
     <h1>Download FyshOS</h1>
-    <p>Grab a live ISO and try the Tyde desktop straight from a USB stick &mdash; no installation required. Builds are produced automatically from the latest source, and <a href="#ferry">Ferry</a> will download and write one for you.</p>
+    <p>Grab a live ISO and try the Tyde desktop straight from a USB stick &mdash; no installation required. Pick the release for your machine below, or let <a href="#ferry">Ferry</a> download and write one for you.</p>
   </div>
 </section>
 
@@ -45,21 +45,26 @@
           {{ with $latest }}
             <a href="{{ .browser_download_url }}" class="btn btn-primary download-btn">Download ISO</a>
             <dl class="download-meta">
+              <div><dt>Version</dt><dd data-field="version">{{ $release.tag_name }}</dd></div>
               <div><dt>Size</dt><dd data-field="size">{{ printf "%.1f GB" (div (float .size) 1073741824) }}</dd></div>
-              <div><dt>Built</dt><dd data-field="date">{{ dateFormat "2 Jan 2006" .created_at }}</dd></div>
+              <div><dt>Released</dt><dd data-field="date">{{ dateFormat "2 Jan 2006" .created_at }}</dd></div>
             </dl>
             <code class="download-file" data-field="name">{{ .name }}</code>
           {{ else }}
             <a href="{{ $.Site.Params.isoDownload }}" class="btn btn-outline download-btn">Find on GitHub</a>
-            <p class="download-detail">Build listing unavailable &mdash; see the releases page.</p>
+            <p class="download-detail">Release listing unavailable &mdash; see the releases page.</p>
           {{ end }}
         </div>
       {{ end }}
     </div>
 
     <p class="download-note">
-      These are rolling test builds &mdash; each one is the latest snapshot of FyshOS for that architecture.
-      You can browse a history of our ISO downloads on the <a href="{{ .Site.Params.isoDownload }}">GitHub releases page</a>.
+      {{ with $release.tag_name }}These are the <span data-field="release">{{ . }}</span> release images{{ else }}These are the latest release images{{ end }} &mdash;
+      <a href="{{ .Site.Params.isoDownload }}" data-field="notes">release notes</a> and earlier versions are on the <a href="{{ .Site.Params.isoReleases }}">GitHub releases page</a>.
+    </p>
+    <p class="download-note download-testing">
+      Want to see what is coming next? <a href="{{ .Site.Params.isoTesting }}">Testing builds</a> are rolling pre-release snapshots
+      built from the latest source &mdash; newer, but expect rough edges.
     </p>
   </div>
 </section>
@@ -141,9 +146,9 @@
 </section>
 
 <script>
-  // The site is only rebuilt on push, so refresh the build details from the
+  // The site is only rebuilt on push, so refresh the release details from the
   // releases API to keep this page current between deploys.
-  fetch('https://api.github.com/repos/FyshOS/fyshos/releases/tags/testing')
+  fetch('https://api.github.com/repos/FyshOS/fyshos/releases/latest')
     .then(function(r) { return r.ok ? r.json() : Promise.reject(r.status); })
     .then(function(release) {
       document.querySelectorAll('.download-card[data-arch]').forEach(function(card) {
@@ -166,11 +171,17 @@
           if (el) el.textContent = value;
         };
         set('name', latest.name);
+        set('version', release.tag_name);
         set('size', (latest.size / 1073741824).toFixed(1) + ' GB');
         set('date', new Date(latest.created_at).toLocaleDateString('en-GB', {
           day: 'numeric', month: 'short', year: 'numeric'
         }));
       });
+
+      var tag = document.querySelector('[data-field="release"]');
+      if (tag) tag.textContent = release.tag_name;
+      var notes = document.querySelector('[data-field="notes"]');
+      if (notes) notes.href = release.html_url;
     })
     .catch(function() { /* keep the build-time values */ });
 </script>

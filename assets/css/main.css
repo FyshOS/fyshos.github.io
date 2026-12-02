@@ -658,6 +658,10 @@ img {
   margin-top: 32px;
 }
 
+.download-note.download-testing {
+  margin-top: 8px;
+}
+
 /* === Ferry (USB creator) === */
 .ferry-panel {
   display: grid;
