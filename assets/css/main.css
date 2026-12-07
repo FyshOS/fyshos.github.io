@@ -65,7 +65,7 @@ body::before {
   mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.5) 42%, transparent 100%);
 }
 
-/* A slow drifting bloom over the grid, so it reads as lit rather than static. */
+/* A soft static bloom over the grid, so it reads as lit. */
 body::after {
   height: 900px;
   background:
@@ -73,22 +73,6 @@ body::after {
     radial-gradient(24rem 16rem at 78% 4%, rgba(126, 207, 106, 0.07), transparent 62%);
   -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
   mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
-  animation: neon-drift 24s ease-in-out infinite alternate;
-}
-
-@keyframes neon-drift {
-  from {
-    transform: translate3d(-2%, 0, 0) scale(1);
-  }
-  to {
-    transform: translate3d(2%, 1.5%, 0) scale(1.08);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body::after {
-    animation: none;
-  }
 }
 
 a {
