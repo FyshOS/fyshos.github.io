@@ -1,0 +1,13 @@
+# Press coverage shown on the home page.
+# quote and author are optional; quotes must be verbatim from the article.
+- outlet: The Register
+  title: "FyshOS 0.1: A first glimpse of Tyde's all-new, all Go desktop"
+  url: https://www.theregister.com/os-platforms/2026/12/04/fyshos-01-a-first-glimpse-of-tydes-all-new-all-go-desktop/5314728
+  author: Liam Proven
+  quote: "If you want to try Tyde, a new Linux desktop built entirely in Go – and not based on Wayland — FyshOS is for you."
+
+- outlet: ZDNet
+  title: "I tried the new Debian FyshOS distro – it’s fast, fun, and full of whimsy"
+  author: Jack Wallen
+  quote: "FyshOS brings something new to the table: a whimsical desktop environment."
+  url: https://www.zdnet.com/tech/fyshos-lightweight-linux-distro-debian/

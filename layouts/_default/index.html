@@ -41,6 +41,30 @@
   </div>
 </section>
 
+{{ with .Site.Data.press }}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>In the Press</h2>
+      <p>What people are saying about FyshOS</p>
+    </div>
+    <div class="press">
+      {{ range . }}
+      <figure class="press-card">
+        {{ with .quote }}<blockquote>&ldquo;{{ . }}&rdquo;</blockquote>{{ end }}
+        <figcaption>
+          <span class="press-outlet">{{ .outlet }}</span>
+          {{ with .author }}<span class="press-author">{{ . }}</span>{{ end }}
+          {{ with .title }}<span class="press-title">{{ . }}</span>{{ end }}
+          <a href="{{ .url }}" target="_blank" rel="noopener">Read the article &rarr;</a>
+        </figcaption>
+      </figure>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
 <section class="section">
   <div class="container">
     <div class="section-header">

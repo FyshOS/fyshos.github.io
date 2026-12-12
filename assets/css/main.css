@@ -328,6 +328,52 @@ img {
   display: block;
 }
 
+/* === Press === */
+.press {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.press-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.press-card blockquote {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.press-card figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: auto;
+  font-size: 0.95rem;
+}
+
+.press-outlet {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.press-author,
+.press-title {
+  color: var(--text-muted);
+}
+
+.press-card a {
+  margin-top: 8px;
+}
+
 /* === Screenshots === */
 .screenshots {
   display: grid;
